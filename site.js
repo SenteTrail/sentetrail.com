@@ -1,6 +1,19 @@
-// Sente website: formulieren (Supabase) en routefilter.
+// Sente website: formulieren (Supabase), chat, routefilter en taalkeuze.
 {
 const $ = s => document.querySelector(s);
+const LANG = (document.documentElement.lang || "nl").slice(0, 2);
+const APP = window.SENTE_APP || "https://sentetrail.github.io/sente/";
+const MSG = {
+  nl: { mail: "Vul een geldig e-mailadres in.", box: "Vink het vakje aan om e-mails te ontvangen.", wait: "Even geduld...", dup: "Je stond al op de wachtlijst. Je hoort van ons bij de lancering.", in: "Je staat op de wachtlijst. We laten het je weten zodra de app er is.", fail: "Inschrijven lukt nu even niet. Probeer het later opnieuw.", cfill: "Vul je e-mailadres en een bericht in.", sent: "Bedankt, je bericht is verstuurd. Je krijgt dezelfde dag antwoord.", cfail: "Versturen lukt nu even niet. Probeer het later opnieuw.", err: "Er ging iets mis. Probeer opnieuw.", down: "De assistent is nu niet bereikbaar. Laat hieronder een bericht achter, dan antwoorden we per mail.", open: "Open", r1: "1 route", rn: n => n + " routes" },
+  fr: { mail: "Indiquez une adresse e-mail valide.", box: "Cochez la case pour recevoir des e-mails.", wait: "Un instant...", dup: "Vous étiez déjà sur la liste d'attente. Nous vous préviendrons au lancement.", in: "Vous êtes sur la liste d'attente. Nous vous préviendrons dès que l'app sera disponible.", fail: "L'inscription ne fonctionne pas pour le moment. Réessayez plus tard.", cfill: "Indiquez votre adresse e-mail et un message.", sent: "Merci, votre message est envoyé. Vous recevrez une réponse le jour même.", cfail: "L'envoi ne fonctionne pas pour le moment. Réessayez plus tard.", err: "Quelque chose s'est mal passé. Réessayez.", down: "L'assistante n'est pas joignable pour le moment. Laissez un message ci-dessous, nous répondrons par e-mail.", open: "Ouvrir", r1: "1 parcours", rn: n => n + " parcours" },
+  en: { mail: "Enter a valid email address.", box: "Tick the box to receive emails.", wait: "One moment...", dup: "You were already on the waiting list. We'll let you know at launch.", in: "You're on the waiting list. We'll let you know as soon as the app is out.", fail: "Signing up isn't working right now. Please try again later.", cfill: "Enter your email address and a message.", sent: "Thanks, your message has been sent. You'll get a reply the same day.", cfail: "Sending isn't working right now. Please try again later.", err: "Something went wrong. Please try again.", down: "The assistant can't be reached right now. Leave a message below and we'll reply by email.", open: "Open", r1: "1 route", rn: n => n + " routes" },
+  de: { mail: "Gib eine gültige E-Mail-Adresse ein.", box: "Setz das Häkchen, um E-Mails zu erhalten.", wait: "Einen Moment...", dup: "Du warst schon auf der Warteliste. Wir melden uns zum Start.", in: "Du bist auf der Warteliste. Wir sagen dir Bescheid, sobald die App da ist.", fail: "Die Anmeldung klappt gerade nicht. Versuch es später noch einmal.", cfill: "Gib deine E-Mail-Adresse und eine Nachricht ein.", sent: "Danke, deine Nachricht ist verschickt. Du bekommst noch am selben Tag eine Antwort.", cfail: "Das Senden klappt gerade nicht. Versuch es später noch einmal.", err: "Etwas ist schiefgelaufen. Versuch es noch einmal.", down: "Die Assistentin ist gerade nicht erreichbar. Hinterlass unten eine Nachricht, wir antworten per E-Mail.", open: "Öffnen", r1: "1 Route", rn: n => n + " Routen" },
+}[LANG] || null;
+const M = MSG || { mail: "Enter a valid email address.", box: "", wait: "...", dup: "", in: "", fail: "", cfill: "", sent: "", cfail: "", err: "", down: "", open: "Open", r1: "1 route", rn: n => n + " routes" };
+
+// Taalkeuze onthouden: wie zelf een taal kiest, wordt nooit meer automatisch doorgestuurd.
+document.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("sente.lang", a.dataset.lang); } catch {} }));
+document.addEventListener("click", e => { const d = document.querySelector("details.lang[open]"); if (d && !d.contains(e.target)) d.open = false; });
 const SB = "https://usewnqqhvswypxiotiih.supabase.co/rest/v1/", KEY = "sb_publishable_VXFwS2eN7lz0z1UIt9jLUA_U45CE3_t";
 async function save(table, row) {
   const r = await fetch(SB + table, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
@@ -13,14 +26,14 @@ if (wf) wf.addEventListener("submit", async e => {
   e.preventDefault();
   const m = $("#w-mail"), msg = $("#waitMsg"), b = wf.querySelector("button");
   msg.hidden = false;
-  if (!m.value || !m.checkValidity()) { msg.textContent = "Vul een geldig e-mailadres in."; return; }
-  if (!$("#w-ok").checked) { msg.textContent = "Vink het vakje aan om e-mails te ontvangen."; return; }
-  b.disabled = true; msg.textContent = "Even geduld...";
+  if (!m.value || !m.checkValidity()) { msg.textContent = M.mail; return; }
+  if (!$("#w-ok").checked) { msg.textContent = M.box; return; }
+  b.disabled = true; msg.textContent = M.wait;
   try {
     const res = await save("wachtlijst", { email: m.value.trim().toLowerCase(), telefoon: $("#w-os").value, afstand: $("#w-lvl").value });
-    msg.textContent = res === "dubbel" ? "Je stond al op de wachtlijst. Je hoort van ons bij de lancering." : "Je staat op de wachtlijst. We laten het je weten zodra de app er is.";
+    msg.textContent = res === "dubbel" ? M.dup : M.in;
     wf.reset();
-  } catch { msg.textContent = "Inschrijven lukt nu even niet. Probeer het later opnieuw."; }
+  } catch { msg.textContent = M.fail; }
   b.disabled = false;
 });
 
@@ -29,13 +42,13 @@ if (cf) cf.addEventListener("submit", async e => {
   e.preventDefault();
   const msg = $("#contactMsg"), b = cf.querySelector("button");
   msg.hidden = false;
-  if (!$("#c-mail").value || !$("#c-mail").checkValidity() || !$("#c-msg").value.trim()) { msg.textContent = "Vul je e-mailadres en een bericht in."; return; }
-  b.disabled = true; msg.textContent = "Even geduld...";
+  if (!$("#c-mail").value || !$("#c-mail").checkValidity() || !$("#c-msg").value.trim()) { msg.textContent = M.cfill; return; }
+  b.disabled = true; msg.textContent = M.wait;
   try {
     await save("contactberichten", { naam: $("#c-name").value.trim(), email: $("#c-mail").value.trim(), onderwerp: $("#c-sub").value, bericht: $("#c-msg").value.trim() });
-    msg.textContent = "Bedankt, je bericht is verstuurd. Je krijgt dezelfde dag antwoord.";
+    msg.textContent = M.sent;
     cf.reset();
-  } catch { msg.textContent = "Versturen lukt nu even niet. Probeer het later opnieuw."; }
+  } catch { msg.textContent = M.cfail; }
   b.disabled = false;
 });
 
@@ -46,11 +59,11 @@ if (log) {
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem("sente.sup." + k); localStorage.setItem("sente.sup." + k, v); } catch {} };
   let anon = ls("anon"); if (!anon) { anon = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join(""); ls("anon", anon); }
   let conv = ls("conv") || null, busy = false;
-  const LINK = { open_planner: "../#plannen", start_recording: "../#opnemen", open_saved: "../#bewaard", open_profile: "../#lopers", login: "../#lopers", open_settings: "../#lopers", emergency_contacts: "../#lopers", connect_strava: "../#lopers", open_privacy: "privacy.html", install_app: "../installeer/", export_data: "../#lopers", delete_account: "../#lopers" };
+  const LINK = { open_planner: APP + "#plannen", start_recording: APP + "#opnemen", open_saved: APP + "#bewaard", open_profile: APP + "#lopers", login: APP + "#lopers", open_settings: APP + "#lopers", emergency_contacts: APP + "#lopers", connect_strava: APP + "#lopers", open_privacy: "privacy.html", install_app: APP + "installeer/", export_data: APP + "#lopers", delete_account: APP + "#lopers" };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const add = (role, text, buttons) => {
     const d = document.createElement("div"); d.className = "m " + role;
-    d.innerHTML = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>") + ((buttons || []).length ? "<div>" + buttons.map(b => `<a class="btn ghost" href="${LINK[b.action] || "../"}">${esc(b.label || "Open")}</a>`).join("") + "</div>" : "");
+    d.innerHTML = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>") + ((buttons || []).length ? "<div>" + buttons.map(b => `<a class="btn ghost" href="${LINK[b.action] || APP}">${esc(b.label || M.open)}</a>`).join("") + "</div>" : "");
     log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   };
   const call = body => fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY }, body: JSON.stringify({ ...body, anon }) }).then(r => r.json());
@@ -59,10 +72,10 @@ if (log) {
     $("#supQ").hidden = true; add("user", text); $("#supT").value = "";
     const w = add("assistant typing", "…");
     try {
-      const j = await call({ action: "chat", conv_id: conv, message: text, channel: "site", ctx: { appv: "site", ua: navigator.userAgent, screen: innerWidth + "x" + innerHeight, lang: navigator.language } });
+      const j = await call({ action: "chat", conv_id: conv, message: text, channel: "site", ctx: { appv: "site", ua: navigator.userAgent, screen: innerWidth + "x" + innerHeight, lang: navigator.language, site_lang: LANG } });
       if (j.conv_id) { conv = j.conv_id; ls("conv", conv); }
-      w.remove(); add("assistant", j.reply || "Er ging iets mis. Probeer opnieuw.", j.buttons);
-    } catch { w.remove(); add("assistant", "De assistent is nu niet bereikbaar. Laat hieronder een bericht achter, dan antwoorden we per mail."); }
+      w.remove(); add("assistant", j.reply || M.err, j.buttons);
+    } catch { w.remove(); add("assistant", M.down); }
     busy = false;
   };
   $("#supS").addEventListener("click", () => send($("#supT").value));
@@ -77,7 +90,7 @@ if (grid) {
   const apply = () => {
     let n = 0;
     grid.querySelectorAll(".rc").forEach(c => { const ok = (!st.c || c.dataset.c === st.c) && (st.l === "" || c.dataset.l === st.l); c.hidden = !ok; if (ok) n++; });
-    $("#cnt").textContent = n === 1 ? "1 route" : n + " routes";
+    $("#cnt").textContent = n === 1 ? M.r1 : M.rn(n);
   };
   const wire = (id, key) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(`#${id} button`).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });

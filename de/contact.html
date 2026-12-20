@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt | Sente</title>
+<meta name="description" content="Ein Fehler in einer Route, eine Route vorschlagen oder mit Sente zusammenarbeiten? Schick eine Nachricht.">
+<link rel="canonical" href="https://sentetrail.com/de/contact.html">
+<link rel="alternate" hreflang="nl" href="https://sentetrail.com/contact.html">
+<link rel="alternate" hreflang="fr" href="https://sentetrail.com/fr/contact.html">
+<link rel="alternate" hreflang="en" href="https://sentetrail.com/en/contact.html">
+<link rel="alternate" hreflang="de" href="https://sentetrail.com/de/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://sentetrail.com/en/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sente">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kontakt | Sente">
+<meta property="og:description" content="Ein Fehler in einer Route, eine Route vorschlagen oder mit Sente zusammenarbeiten? Schick eine Nachricht.">
+<meta property="og:url" content="https://sentetrail.com/de/contact.html">
+<meta property="og:image" content="https://sentetrail.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1410">
+<link rel="icon" href="../favicon.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://sentetrail.github.io/sente/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><div class="w">
+ <a class="logo" href="../de/index.html" aria-label="Sente, zur Startseite"><img src="../icon.svg" alt="" width="34" height="34"><img class="wm" src="../woordmerk.svg" alt="Sente" width="112" height="24" style="height:22px"></a>
+ <div class="links">
+  <a href="../de/routes/">Routen</a>
+  <a href="../de/index.html#planner" class="opt">Planer</a>
+  <a href="../de/index.html#veilig" class="opt">Sicherheit</a>
+  <a href="../de/index.html#wedstrijden" class="opt">Rennen</a>
+  <details class="lang"><summary aria-label="Sprache: Deutsch">DE</summary><div><a href="../contact.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../fr/contact.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../en/contact.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/contact.html" hreflang="de" lang="de" data-lang="de" aria-current="true">Deutsch</a></div></details>
+  <a href="https://sentetrail.github.io/sente/" class="btn">App öffnen</a>
+ </div>
+</div></nav>
+<main><section><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px">
+  <div>
+   <h1 style="font-size:clamp(34px,5vw,60px)">Kontakt</h1>
+   <p>Ein Fehler in einer Route, ein gesperrter Weg oder Lust auf Zusammenarbeit? Sag es uns. Jede Nachricht wird noch am selben Tag angeschaut.</p>
+   <p>Trailshops, Veranstalter von Trailrennen und Läufer mit schönen Routen: Wir suchen Partner, die selbst auch etwas davon haben.</p>
+  </div>
+  <div class="chat" id="supChat">
+   <h2>Frag direkt</h2>
+   <p class="note">Du sprichst mit der KI-Assistentin von Sente. Sie antwortet sofort, Tag und Nacht, und leitet deine Frage weiter, wenn sie dir nicht selbst helfen kann. Gespräche werden 180 Tage gespeichert.</p>
+   <div class="chat-log" id="supLog" aria-live="polite"></div>
+   <div class="chat-q" id="supQ"><button type="button">Wie funktioniert Sente?</button><button type="button">Wie installiere ich die App?</button><button type="button">Ich möchte zusammenarbeiten</button></div>
+   <div class="chat-in"><textarea id="supT" rows="1" maxlength="1500" placeholder="Stell deine Frage…" aria-label="Deine Frage"></textarea><button type="button" id="supS" aria-label="Senden">➤</button></div>
+  </div>
+ </div></section>
+ <section><div class="w" style="max-width:640px">
+  <h2>Lieber eine Nachricht hinterlassen?</h2>
+  <form id="contactForm" novalidate>
+   <label>Name<input id="c-name" autocomplete="name"></label>
+   <label>E-Mail-Adresse<input id="c-mail" type="email" autocomplete="email" required></label>
+   <label>Betreff<select id="c-sub"><option value="Opmerking over een route">Anmerkung zu einer Route</option><option value="Route voorstellen">Route vorschlagen</option><option value="Samenwerking">Zusammenarbeit</option><option value="Iets anders">Etwas anderes</option></select></label>
+   <label>Nachricht<textarea id="c-msg" required></textarea></label>
+   <button type="submit">Senden</button>
+   <p class="ok" id="contactMsg" role="status" hidden></p>
+  </form>
+ </div></section></main>
+<footer><div class="w">
+ <div><img src="../woordmerk.svg" alt="Sente" width="140" height="30"><p style="margin-top:14px">Trailrouten und ein Planer für Wege, die du noch nicht kennst.</p></div>
+ <div class="fl"><a href="https://sentetrail.github.io/sente/">App</a><a href="https://sentetrail.github.io/sente/installeer/">Installieren</a><a href="../de/routes/">Routen</a><a href="../de/index.html#wedstrijden">Rennen</a><a href="../de/contact.html">Kontakt</a><a href="../privacy-en.html">Datenschutz (EN)</a></div>
+ <div class="fl langs" aria-label="Sprache"><a href="../contact.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../fr/contact.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../en/contact.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../de/contact.html" hreflang="de" lang="de" data-lang="de" aria-current="true">Deutsch</a></div>
+ <p style="width:100%;margin:0;font-size:13px">© 2026 Sente. Kartendaten © OpenStreetMap-Mitwirkende. Relief: AWS Terrain Tiles.</p>
+</div></footer>
+<script>window.SENTE_APP="https://sentetrail.github.io/sente/"</script>
+<script src="../site.js"></script>
+</body>
+</html>

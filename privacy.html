@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy | Sente</title>
 <meta name="description" content="Welke gegevens de Sente-app en website bewaren, waarvoor en hoe lang, ook bij een Strava-koppeling.">
-<link rel="canonical" href="https://sentetrail.github.io/sente/site/privacy.html">
+<link rel="canonical" href="https://sentetrail.com/privacy.html">
+<link rel="alternate" hreflang="nl" href="https://sentetrail.com/privacy.html">
+<link rel="alternate" hreflang="en" href="https://sentetrail.com/privacy-en.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sente">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:title" content="Privacy | Sente">
 <meta property="og:description" content="Welke gegevens de Sente-app en website bewaren, waarvoor en hoe lang, ook bij een Strava-koppeling.">
-<meta property="og:url" content="https://sentetrail.github.io/sente/site/privacy.html">
-<meta property="og:image" content="https://sentetrail.github.io/sente/site/og.png">
+<meta property="og:url" content="https://sentetrail.com/privacy.html">
+<meta property="og:image" content="https://sentetrail.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1410">
+<script>(function(){try{if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;var s=localStorage.getItem("sente.lang");if(s)return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||"nl").slice(0,2).toLowerCase(),m={nl:"nl",fr:"fr",de:"de"}[l]||"en",a={"nl":"privacy.html","fr":"privacy-en.html","en":"privacy-en.html","de":"privacy-en.html"};if(m!=="nl"&&a[m])location.replace(a[m]+location.hash)}catch(e){}})()</script>
 <link rel="icon" href="favicon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon" href="https://sentetrail.github.io/sente/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -25,13 +28,14 @@
 </head>
 <body>
 <nav><div class="w">
- <a class="logo" href="index.html" aria-label="Sente, naar de homepage"><img src="icon.svg" alt="" width="34" height="34"><img src="woordmerk.svg" alt="Sente" width="112" height="24" style="height:22px"></a>
+ <a class="logo" href="index.html" aria-label="Sente, naar de homepage"><img src="icon.svg" alt="" width="34" height="34"><img class="wm" src="woordmerk.svg" alt="Sente" width="112" height="24" style="height:22px"></a>
  <div class="links">
   <a href="routes/">Routes</a>
   <a href="index.html#planner" class="opt">Planner</a>
   <a href="index.html#veilig" class="opt">Veiligheid</a>
   <a href="index.html#wedstrijden" class="opt">Wedstrijden</a>
-  <a href="../" class="btn">Open de app</a>
+  <details class="lang"><summary aria-label="Taal: Nederlands">NL</summary><div><a href="privacy.html" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">Nederlands</a><a href="privacy-en.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="privacy-en.html" hreflang="en" lang="en" data-lang="en">English</a><a href="privacy-en.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></div></details>
+  <a href="https://sentetrail.github.io/sente/" class="btn">Open de app</a>
  </div>
 </div></nav>
 <main><section><div class="w doc">
@@ -73,9 +77,11 @@
  </div></section></main>
 <footer><div class="w">
  <div><img src="woordmerk.svg" alt="Sente" width="140" height="30"><p style="margin-top:14px">Trailroutes en een planner voor paden die je nog niet kent.</p></div>
- <div class="fl"><a href="../">App</a><a href="../installeer/">Installeren</a><a href="routes/">Routes</a><a href="index.html#wedstrijden">Wedstrijden</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+ <div class="fl"><a href="https://sentetrail.github.io/sente/">App</a><a href="https://sentetrail.github.io/sente/installeer/">Installeren</a><a href="routes/">Routes</a><a href="index.html#wedstrijden">Wedstrijden</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+ <div class="fl langs" aria-label="Taal"><a href="privacy.html" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">Nederlands</a><a href="privacy-en.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="privacy-en.html" hreflang="en" lang="en" data-lang="en">English</a><a href="privacy-en.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></div>
  <p style="width:100%;margin:0;font-size:13px">© 2026 Sente. Kaartdata © OpenStreetMap-bijdragers. Reliëf: AWS Terrain Tiles.</p>
 </div></footer>
+<script>window.SENTE_APP="https://sentetrail.github.io/sente/"</script>
 <script src="site.js"></script>
 </body>
 </html>
