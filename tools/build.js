@@ -11,7 +11,7 @@ const LANGS = ["nl", "fr", "en", "de"];
 const BASE = "https://sentetrail.com/"; // adres van de website (repo SenteTrail/sentetrail.com krijgt site/)
 // Adres van de app. Absoluut, want op sentetrail.com staat de site in de root en wijst "../" niet meer naar de app.
 // Zolang DOMAIN_LIVE in src.html false is, blijft github.io het echte adres (daar staan de gegevens van de gebruikers).
-const APP = "https://sentetrail.github.io/sente/";
+const APP = "https://app.sentetrail.com/";
 const ROUTES = JSON.parse(fs.readFileSync(path.join(T, "routes.json"), "utf8"));
 const RACES = JSON.parse(fs.readFileSync(path.join(T, "races.json"), "utf8"));
 const EU = JSON.parse(fs.readFileSync(path.join(T, "europe.json"), "utf8"));

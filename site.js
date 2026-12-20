@@ -2,7 +2,9 @@
 {
 const $ = s => document.querySelector(s);
 const LANG = (document.documentElement.lang || "nl").slice(0, 2);
-const APP = window.SENTE_APP || "https://sentetrail.github.io/sente/";
+const APP = window.SENTE_APP || "https://app.sentetrail.com/";
+// oude adres van de website: door naar sentetrail.com (zelfde pagina)
+if (/github\.io$/.test(location.hostname) && /^\/sente\/site\//.test(location.pathname)) location.replace("https://sentetrail.com/" + location.pathname.replace(/^\/sente\/site\//, "") + location.search + location.hash);
 const MSG = {
   nl: { mail: "Vul een geldig e-mailadres in.", box: "Vink het vakje aan om e-mails te ontvangen.", wait: "Even geduld...", dup: "Je stond al op de wachtlijst. Je hoort van ons bij de lancering.", in: "Je staat op de wachtlijst. We laten het je weten zodra de app er is.", fail: "Inschrijven lukt nu even niet. Probeer het later opnieuw.", cfill: "Vul je e-mailadres en een bericht in.", sent: "Bedankt, je bericht is verstuurd. Je krijgt dezelfde dag antwoord.", cfail: "Versturen lukt nu even niet. Probeer het later opnieuw.", err: "Er ging iets mis. Probeer opnieuw.", down: "De assistent is nu niet bereikbaar. Laat hieronder een bericht achter, dan antwoorden we per mail.", open: "Open", r1: "1 route", rn: n => n + " routes" },
   fr: { mail: "Indiquez une adresse e-mail valide.", box: "Cochez la case pour recevoir des e-mails.", wait: "Un instant...", dup: "Vous étiez déjà sur la liste d'attente. Nous vous préviendrons au lancement.", in: "Vous êtes sur la liste d'attente. Nous vous préviendrons dès que l'app sera disponible.", fail: "L'inscription ne fonctionne pas pour le moment. Réessayez plus tard.", cfill: "Indiquez votre adresse e-mail et un message.", sent: "Merci, votre message est envoyé. Vous recevrez une réponse le jour même.", cfail: "L'envoi ne fonctionne pas pour le moment. Réessayez plus tard.", err: "Quelque chose s'est mal passé. Réessayez.", down: "L'assistante n'est pas joignable pour le moment. Laissez un message ci-dessous, nous répondrons par e-mail.", open: "Ouvrir", r1: "1 parcours", rn: n => n + " parcours" },
