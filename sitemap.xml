@@ -257,5 +257,7 @@
   <url><loc>https://sentetrail.com/en/contact.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://sentetrail.com/contact.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://sentetrail.com/fr/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://sentetrail.com/en/contact.html"/><xhtml:link rel="alternate" hreflang="de" href="https://sentetrail.com/de/contact.html"/></url>
   <url><loc>https://sentetrail.com/de/contact.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://sentetrail.com/contact.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://sentetrail.com/fr/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://sentetrail.com/en/contact.html"/><xhtml:link rel="alternate" hreflang="de" href="https://sentetrail.com/de/contact.html"/></url>
   <url><loc>https://sentetrail.com/privacy.html</loc></url>
+  <url><loc>https://sentetrail.com/privacy-fr.html</loc></url>
   <url><loc>https://sentetrail.com/privacy-en.html</loc></url>
+  <url><loc>https://sentetrail.com/privacy-de.html</loc></url>
 </urlset>

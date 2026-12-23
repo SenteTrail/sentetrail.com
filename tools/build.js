@@ -73,11 +73,11 @@ ${rd.map(o => `<a href="${root}routes/${o.r.slug}.html"><circle cx="${o.p[0].toF
 }
 // root = map van de huidige taal (relatief), data-c blijft de Nederlandse landnaam (filter)
 const card = (r, root) => `<a class="rc" href="${root}routes/${r.slug}.html" data-l="${r.l}" data-c="${esc(r.c)}"><div class="mini">${mapSvg(r, 400, 250, 28, 3.5)}</div><div class="b"><span class="lv lv${r.l}">${t.lv[r.l]}</span><h3>${esc(rn(r.n).replace(/ \d+ km$/, ""))}</h3><div class="where">${esc(place(r))}, ${esc(cn(r.c))}</div><div class="st"><span><b>${nf(r.d)}</b> km</span><span><b>${nf(r.e, 0)}</b> ${t.hm}</span><span>${r.loop ? t.loop : t.ab}</span></div></div></a>`;
-const ph = (A, src, alt) => `<div class="ph"><img src="${A}img/app/${src}.jpg" alt="${esc(alt)}" width="600" height="1300" loading="lazy"></div>`;
+const ph = (A, src, alt) => `<div class="ph"><img src="${A}img/app/${L}/${src}.jpg" alt="${esc(alt)}" width="600" height="1300" loading="lazy"></div>`;
 const ticks = a => `<ul class="ticks">${a.map(([b, s]) => `<li><b>${b}</b>${s}</li>`).join("")}</ul>`;
 
 // ---------- pagina ----------
-const privacyFor = l => l === "nl" ? "privacy.html" : "privacy-en.html";
+const privacyFor = l => l === "nl" ? "privacy.html" : `privacy-${l}.html`;
 // alt = { taal: pad vanaf de root van de site } voor de taalkeuze en hreflang
 function langMenu(A, alt) {
   return `<details class="lang"><summary aria-label="${esc(t.langLabel)}: ${t.name}">${t.short}</summary><div>${LANGS.map(l => `<a href="${A}${alt[l]}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === L ? ' aria-current="true"' : ""}>${I18N[l].name}</a>`).join("")}</div></details>`;
@@ -177,7 +177,7 @@ for (L of LANGS) {
    <div class="cta"><a class="btn" href="${APP}">${t.home.cta}</a><a class="btn ghost" href="${APP}installeer/">${t.home.cta2}</a></div>
    <small>${t.home.small}</small>
   </div>
-  <div class="phone"><img src="${A}img/app/kaart.jpg" alt="${esc(t.home.phoneAlt)}" width="600" height="1300" loading="eager"></div>
+  <div class="phone"><img src="${A}img/app/${L}/kaart.jpg" alt="${esc(t.home.phoneAlt)}" width="600" height="1300" loading="eager"></div>
  </div>
 </header>
 
@@ -251,7 +251,7 @@ for (L of LANGS) {
   <p>${t.d3.p}</p>
   ${ticks(t.d3.ticks)}
  </div>
- <div class="duo">${ph(A, "3d", t.d3.alt[0])}${ph(A, "offline", t.d3.alt[1])}</div>
+ <div class="duo">${ph(A, "alpien", t.d3.alt[0])}${ph(A, "offline", t.d3.alt[1])}</div>
 </div></section>
 
 <section class="safe" id="veilig"><div class="w">
@@ -424,17 +424,17 @@ for (L of LANGS) {
 }
 
 // ---------- privacy: inhoud behouden, kader vernieuwen ----------
-// privacy.html is Nederlands, privacy-en.html Engels; Frans en Duits wijzen naar de Engelse versie.
-const PRIV = { nl: "privacy.html", fr: "privacy-en.html", en: "privacy-en.html", de: "privacy-en.html" };
-for (const [f, l] of [["privacy.html", "nl"], ["privacy-en.html", "en"]]) {
+// privacy.html is Nederlands (bindend), privacy-fr/-en/-de.html zijn vertalingen, met de hand bijgehouden.
+const PRIV = { nl: "privacy.html", fr: "privacy-fr.html", en: "privacy-en.html", de: "privacy-de.html" };
+for (const [l, f] of Object.entries(PRIV)) {
   const fp = path.join(SITE, f); if (!fs.existsSync(fp)) continue;
   L = l; t = I18N[l];
   const old = fs.readFileSync(fp, "utf8");
   const main = old.slice(old.indexOf("<main"), old.indexOf("</main>") + 7);
   const title = (old.match(/<title>([^<]*)<\/title>/) || [])[1] || "Privacy | Sente";
   const desc = (old.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
-  const un = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-  write(f, page({ key: f, alt: PRIV, hl: ["nl", "en"], title: un(title), desc: un(desc), body: () => main.replace(/href="\.\.\/"/g, `href="${APP}"`).replace(/href="\.\.\/([^"]*)"/g, (m, p) => `href="${APP}${p}"`) }));
+const un = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  write(f, page({ key: f, alt: PRIV, title: un(title), desc: un(desc), body: () => main.replace(/href="\.\.\/"/g, `href="${APP}"`).replace(/href="\.\.\/([^"]*)"/g, (m, p) => `href="${APP}${p}"`) }));
 }
 
 // ---------- sitemap ----------
@@ -442,6 +442,6 @@ const keys = ["index.html", "routes/index.html", ...ROUTES.map(r => `routes/${r.
 const loc = f => BASE + f.replace(/index\.html$/, "");
 const urls = [];
 for (const k of keys) for (const l of LANGS) urls.push(`  <url><loc>${loc(pre(l) + k)}</loc>${LANGS.map(m => `<xhtml:link rel="alternate" hreflang="${m}" href="${loc(pre(m) + k)}"/>`).join("")}</url>`);
-for (const f of ["privacy.html", "privacy-en.html"]) urls.push(`  <url><loc>${BASE}${f}</loc></url>`);
+for (const f of Object.values(PRIV)) urls.push(`  <url><loc>${BASE}${f}</loc></url>`);
 fs.writeFileSync(path.join(SITE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 console.log("Gebouwd:", written.size, "pagina's in", LANGS.length, "talen,", ROUTES.length, "routes,", upcoming.length, "komende wedstrijden");
