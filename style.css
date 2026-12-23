@@ -134,8 +134,9 @@ nav .links a.btn{color:#1b0f08;min-height:44px;padding:0 20px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:14px}
 .steps li{counter-increment:s;padding-left:50px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--green);font:800 16px/34px var(--hd);text-align:center}
-form{display:grid;gap:14px;background:var(--bg);padding:28px;border-radius:22px;border:1px solid var(--line)}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--bg);padding:28px;border-radius:22px;border:1px solid var(--line)}
 form h3{margin:0}
+form button{white-space:normal}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
 input,select,textarea{font:16px Inter,sans-serif;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 textarea{min-height:130px;resize:vertical}
@@ -213,7 +214,7 @@ html{scroll-padding-top:96px}
 .naam{background:var(--ink);color:#14231B}
 .naam .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
 .naam .def{border-left:6px solid var(--acc);padding-left:28px}
-.naam .word{font:800 clamp(64px,11vw,150px)/.9 var(--hd);letter-spacing:-.03em;margin:0 0 18px;color:#14231B}
+.naam .word{font:800 clamp(64px,9vw,122px)/.9 var(--hd);letter-spacing:-.03em;margin:0 0 18px;color:#14231B}
 .naam .pos{font-size:15px;color:#4F6B45;margin:0 0 14px}
 .naam .mean{font:700 clamp(20px,2.2vw,26px)/1.3 "Space Grotesk",sans-serif;margin:0}
 .naam .kick{color:#c4561f}

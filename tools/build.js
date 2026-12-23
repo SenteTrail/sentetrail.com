@@ -12,6 +12,11 @@ const BASE = "https://sentetrail.com/"; // adres van de website (repo SenteTrail
 // Adres van de app. Absoluut, want op sentetrail.com staat de site in de root en wijst "../" niet meer naar de app.
 // Zolang DOMAIN_LIVE in src.html false is, blijft github.io het echte adres (daar staan de gegevens van de gebruikers).
 const APP = "https://app.sentetrail.com/";
+// Naam, adressen en kanalen: src/merk.json. Hieronder en in i18n.js staat overal "Sente"; zet() maakt er bij het schrijven het actieve merk van.
+const MERK = JSON.parse(require("child_process").execFileSync("python3", [path.join(SITE, "..", "src", "merk.py"), "--json"], { encoding: "utf8" }));
+const RX = new RegExp(MERK.rx, "g");
+const zet = s => s.replace(RX, (m, ...g) => MERK.naar[g.findIndex(x => typeof x === "string")]);
+const WMB = fs.readFileSync(path.join(SITE, "..", "src", "merk", MERK.merk + ".svg"), "utf8").match(/viewBox="([^"]*)"/)[1].split(" "), wmw = h => Math.round(h * WMB[2] / WMB[3]);
 const ROUTES = JSON.parse(fs.readFileSync(path.join(T, "routes.json"), "utf8"));
 const RACES = JSON.parse(fs.readFileSync(path.join(T, "races.json"), "utf8"));
 const EU = JSON.parse(fs.readFileSync(path.join(T, "europe.json"), "utf8"));
@@ -83,7 +88,7 @@ const SOCIAL = [
   ["LinkedIn", "https://www.linkedin.com/company/sentetrail", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4z"/></svg>'],
 ];
 const socialLinks = cls => `<div class="${cls}">${SOCIAL.map(([n, u, svg]) => `<a href="${u}" target="_blank" rel="noopener me" aria-label="${esc(t.social(n))}">${svg}<span>${n}</span></a>`).join("")}</div>`;
-const ORG = () => ({ "@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#org", name: "Sente", alternateName: "Sente Trail", url: BASE, logo: BASE + "logo-512.png", description: t.fact(TOTAL, ROUTES.length), areaServed: "Europe", address: { "@type": "PostalAddress", addressCountry: "BE" }, sameAs: SOCIAL.map(s => s[1]) });
+const ORG = () => ({ "@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#org", name: "Sente", alternateName: ["Sente Trail"], url: BASE, logo: BASE + "logo-512.png", description: t.fact(TOTAL, ROUTES.length), areaServed: "Europe", address: { "@type": "PostalAddress", addressCountry: "BE" }, sameAs: SOCIAL.map(s => s[1]) });
 const strip = h => h.replace(/<[^>]+>/g, "");
 
 // ---------- pagina ----------
@@ -93,7 +98,7 @@ function langMenu(A, alt) {
   return `<details class="lang"><summary aria-label="${esc(t.langLabel)}: ${t.name}">${t.short}</summary><div>${LANGS.map(l => `<a href="${A}${alt[l]}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === L ? ' aria-current="true"' : ""}>${I18N[l].name}</a>`).join("")}</div></details>`;
 }
 const NAV = (A, H, alt) => `<nav><div class="w">
- <a class="logo" href="${H}index.html" aria-label="${esc(t.nav.home)}"><img src="${A}icon.svg" alt="" width="34" height="34"><img class="wm" src="${A}woordmerk.svg" alt="Sente" width="112" height="24" style="height:22px"></a>
+ <a class="logo" href="${H}index.html" aria-label="${esc(t.nav.home)}"><img src="${A}icon.svg" alt="" width="34" height="34"><img class="wm" src="${A}woordmerk.svg" alt="Sente" width="${wmw(24)}" height="24" style="height:22px"></a>
  <div class="links">
   <a href="${H}routes/">${t.nav.routes}</a>
   <a href="${H}index.html#planner" class="opt">${t.nav.planner}</a>
@@ -104,7 +109,7 @@ const NAV = (A, H, alt) => `<nav><div class="w">
  </div>
 </div></nav>`;
 const FOOT = (A, H, alt) => `<footer><div class="w">
- <div><img src="${A}woordmerk.svg" alt="Sente" width="140" height="30"><p style="margin-top:14px">${t.foot.tag}</p></div>
+ <div><img src="${A}woordmerk.svg" alt="Sente" width="${wmw(30)}" height="30"><p style="margin-top:14px">${t.foot.tag}</p></div>
  <div class="fl"><a href="${APP}">${t.foot.app}</a><a href="${APP}installeer/">${t.foot.install}</a><a href="${H}routes/">${t.nav.routes}</a><a href="${H}index.html#wedstrijden">${t.nav.races}</a><a href="${H}contact.html">${t.foot.contact}</a><a href="${A}${privacyFor(L)}">${t.foot.privacy}</a></div>
  ${socialLinks("social")}
  <div class="fl langs" aria-label="${esc(t.langLabel)}">${LANGS.map(l => `<a href="${A}${alt[l]}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === L ? ' aria-current="true"' : ""}>${I18N[l].name}</a>`).join("")}</div>
@@ -156,7 +161,7 @@ ${FOOT(A, H, alt)}
 `;
 }
 const written = new Set();
-const write = (file, html) => { const f = path.join(SITE, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); written.add(file); };
+const write = (file, html) => { const f = path.join(SITE, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, zet(html)); written.add(file); };
 
 // ---------- cijfers ----------
 const countries = Object.entries(ROUTES.reduce((a, r) => (a[r.c] = (a[r.c] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]);
@@ -171,6 +176,7 @@ const raceRow = r => `<a class="race" href="${esc(r.u)}" rel="noopener"><time da
 
 for (L of LANGS) {
   t = I18N[L];
+  const naam = t.naam[MERK.merk]; // uitleg over de naam, per merk
 
   // ---------- home ----------
   write(pre(L) + "index.html", page({
@@ -217,14 +223,14 @@ for (L of LANGS) {
 
 <section class="naam" id="naam"><div class="w">
  <div class="def">
-  <p class="word">sente</p>
-  <p class="pos">${t.naam.pos}</p>
-  <p class="mean">${t.naam.mean}</p>
+  <p class="word">${MERK.naam.toLowerCase()}</p>
+  <p class="pos">${naam.pos}</p>
+  <p class="mean">${naam.mean}</p>
  </div>
  <div>
-  <span class="kick">${t.naam.kick}</span>
-  <h2>${t.naam.h2}</h2>
-  <p>${t.naam.p}</p>
+  <span class="kick">${naam.kick}</span>
+  <h2>${naam.h2}</h2>
+  <p>${naam.p}</p>
  </div>
 </div></section>
 
@@ -334,7 +340,7 @@ for (L of LANGS) {
   <label>${t.go.form.mail}<input id="w-mail" type="email" autocomplete="email" required placeholder="${esc(t.go.form.ph)}"></label>
   <label>${t.go.form.phone}<select id="w-os"><option>iPhone</option><option>Android</option></select></label>
   <label>${t.go.form.dist}<select id="w-lvl">${I18N.nl.go.form.distO.map((v, i) => `<option value="${esc(v)}">${t.go.form.distO[i]}</option>`).join("")}</select></label>
-  <label class="chk"><input id="w-ok" type="checkbox"> ${t.go.form.chk(A + privacyFor(L))}</label>
+  <label class="chk"><input id="w-ok" type="checkbox"> <span>${t.go.form.chk(A + privacyFor(L))}</span></label>
   <button type="submit">${t.go.form.submit}</button>
   <p class="ok" id="waitMsg" role="status" hidden></p>
  </form>
@@ -459,11 +465,11 @@ const loc = f => BASE + f.replace(/index\.html$/, "");
 const urls = [];
 for (const k of keys) for (const l of LANGS) urls.push(`  <url><loc>${loc(pre(l) + k)}</loc><lastmod>${TODAY}</lastmod>${LANGS.map(m => `<xhtml:link rel="alternate" hreflang="${m}" href="${loc(pre(m) + k)}"/>`).join("")}</url>`);
 for (const f of Object.values(PRIV)) urls.push(`  <url><loc>${BASE}${f}</loc></url>`);
-fs.writeFileSync(path.join(SITE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(SITE, "sitemap.xml"), zet(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`));
 // ---------- robots.txt en llms.txt ----------
-fs.writeFileSync(path.join(SITE, "robots.txt"), `# Sente: alles mag gelezen worden, ook door AI-assistenten en hun zoekers.\nUser-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+fs.writeFileSync(path.join(SITE, "robots.txt"), zet(`# Sente: alles mag gelezen worden, ook door AI-assistenten en hun zoekers.\nUser-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`));
 t = I18N.en; L = "en";
-fs.writeFileSync(path.join(SITE, "llms.txt"), `# Sente
+fs.writeFileSync(path.join(SITE, "llms.txt"), zet(`# Sente
 
 > ${t.fact(TOTAL, ROUTES.length)}
 
@@ -485,5 +491,5 @@ fs.writeFileSync(path.join(SITE, "llms.txt"), `# Sente
 - Routes: ${BASE}en/routes/
 - FAQ: ${BASE}en/#vragen
 - Privacy: ${BASE}privacy-en.html
-`);
+`));
 console.log("Gebouwd:", written.size, "pagina's in", LANGS.length, "talen,", ROUTES.length, "routes,", upcoming.length, "komende wedstrijden");

@@ -1,17 +1,17 @@
-// Sente-routekaartje voor websites van partners. Gebruik:
-//   <div data-sente-route="s725ce3bb13" data-sente-key="sente_site_..." data-sente-lang="nl"></div>
-//   <script async src="https://sentetrail.com/embed/v1.js"></script>
-// Optioneel: data-sente-theme="dark". Geen cookies, geen kaarttegels, geen lettertypes of andere bestanden van derden.
+// Skovra-routekaartje voor websites van partners. Gebruik:
+//   <div data-skovra-route="s725ce3bb13" data-skovra-key="skovra_site_..." data-skovra-lang="nl"></div>
+//   <script async src="https://skovra.app/embed/v1.js"></script>
+// Optioneel: data-skovra-theme="dark". De vroegere namen (data-sente-…) blijven werken. Geen cookies, geen kaarttegels, geen lettertypes of andere bestanden van derden.
 // Waarschuwingen staan altijd zichtbaar op het kaartje: dat is een voorwaarde om de routes te mogen tonen.
 (() => {
   if (window.SenteRoute) { window.SenteRoute.scan(); return; }
   const self = document.currentScript, API = (self && self.dataset.api) || "https://usewnqqhvswypxiotiih.supabase.co/functions/v1/routes-api";
-  const APP = "https://app.sentetrail.com/#route-";
+  const APP = "https://app.skovra.app/#route-";
   const T = {
-    nl: { km: "Afstand", up: "Hoogtemeters", un: "Onverhard", lv: "Niveau", see: "Bekijk in Sente", warn: "Let op", load: "Route laden…", err: "We kunnen deze route nu niet tonen.", na: "onbekend", map: "Vorm van de route", prof: "Hoogteprofiel", start: "Start", data: "Kaartdata" },
-    en: { km: "Distance", up: "Climb", un: "Unpaved", lv: "Level", see: "View in Sente", warn: "Please note", load: "Loading route…", err: "We can't show this route right now.", na: "unknown", map: "Shape of the route", prof: "Elevation profile", start: "Start", data: "Map data" },
-    fr: { km: "Distance", up: "Dénivelé", un: "Non revêtu", lv: "Niveau", see: "Voir dans Sente", warn: "Attention", load: "Chargement…", err: "Impossible d'afficher cet itinéraire pour l'instant.", na: "inconnu", map: "Tracé de l'itinéraire", prof: "Profil altimétrique", start: "Départ", data: "Données" },
-    de: { km: "Distanz", up: "Höhenmeter", un: "Unbefestigt", lv: "Niveau", see: "In Sente ansehen", warn: "Bitte beachten", load: "Route wird geladen…", err: "Diese Route kann gerade nicht angezeigt werden.", na: "unbekannt", map: "Form der Route", prof: "Höhenprofil", start: "Start", data: "Kartendaten" },
+    nl: { km: "Afstand", up: "Hoogtemeters", un: "Onverhard", lv: "Niveau", see: "Bekijk in Skovra", warn: "Let op", load: "Route laden…", err: "We kunnen deze route nu niet tonen.", na: "onbekend", map: "Vorm van de route", prof: "Hoogteprofiel", start: "Start", data: "Kaartdata" },
+    en: { km: "Distance", up: "Climb", un: "Unpaved", lv: "Level", see: "View in Skovra", warn: "Please note", load: "Loading route…", err: "We can't show this route right now.", na: "unknown", map: "Shape of the route", prof: "Elevation profile", start: "Start", data: "Map data" },
+    fr: { km: "Distance", up: "Dénivelé", un: "Non revêtu", lv: "Niveau", see: "Voir dans Skovra", warn: "Attention", load: "Chargement…", err: "Impossible d'afficher cet itinéraire pour l'instant.", na: "inconnu", map: "Tracé de l'itinéraire", prof: "Profil altimétrique", start: "Départ", data: "Données" },
+    de: { km: "Distanz", up: "Höhenmeter", un: "Unbefestigt", lv: "Niveau", see: "In Skovra ansehen", warn: "Bitte beachten", load: "Route wird geladen…", err: "Diese Route kann gerade nicht angezeigt werden.", na: "unbekannt", map: "Form der Route", prof: "Höhenprofil", start: "Start", data: "Kartendaten" },
   };
   const CSS = `:host{display:block;container-type:inline-size}
 .c{--bg:#fbf8f1;--ink:#1b2620;--mute:#5d665f;--line:#e2dccd;--map:#efe9dc;--warn:#fff1dc;--warnink:#5c3600;--stop:#b3261e;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:640px;text-align:left}
@@ -46,19 +46,20 @@ a{color:inherit}.go{display:flex;align-items:center;justify-content:center;min-h
     g.append(sv("polygon", { points: `0,66 ${pts} 600,66`, fill: "#E8743B", "fill-opacity": .22 }), sv("polyline", { points: pts, fill: "none", stroke: "#E8743B", "stroke-width": 2 }));
     return g;
   }
+  const at = (box, k) => box.dataset["skovra" + k] ?? box.dataset["sente" + k];
   async function show(box) {
     if (box.shadowRoot) return;
-    const id = String(box.dataset.senteRoute || "").trim(), lang = T[box.dataset.senteLang] ? box.dataset.senteLang : (T[(document.documentElement.lang || "").slice(0, 2)] ? document.documentElement.lang.slice(0, 2) : "en"), t = T[lang];
-    const root = box.attachShadow({ mode: "open" }), st = el("style"), c = el("div", "c" + (box.dataset.senteTheme === "dark" ? " dark" : "")), b = el("div", "b");
+    const id = String(at(box, "Route") || "").trim(), lang = T[at(box, "Lang")] ? at(box, "Lang") : (T[(document.documentElement.lang || "").slice(0, 2)] ? document.documentElement.lang.slice(0, 2) : "en"), t = T[lang];
+    const root = box.attachShadow({ mode: "open" }), st = el("style"), c = el("div", "c" + (at(box, "Theme") === "dark" ? " dark" : "")), b = el("div", "b");
     st.textContent = CSS; b.append(el("p", "s", t.load)); c.append(b); c.lang = lang; root.append(st, c);
     let d, gone = false;
     try {
-      const r = await fetch(`${API}/v1/embed/${encodeURIComponent(id)}?lang=${lang}&key=${encodeURIComponent(box.dataset.senteKey || "")}`);
+      const r = await fetch(`${API}/v1/embed/${encodeURIComponent(id)}?lang=${lang}&key=${encodeURIComponent(at(box, "Key") || "")}`);
       d = await r.json(); gone = r.status === 404; // weggehaald: niet meer naar de route linken
-      if (!r.ok) { console.warn("Sente:", d.error && d.error.message); throw 0; }
+      if (!r.ok) { console.warn("Skovra:", d.error && d.error.message); throw 0; }
       // zonder waarschuwingslijst tonen we de route niet
       if (!Array.isArray(d.warnings) || !Array.isArray(d.line)) throw 0;
-    } catch { b.replaceChildren(el("p", "s", t.err), out("go", t.see, !gone && /^s[0-9a-f]{10}$/.test(id) ? APP + id : "https://sentetrail.com/")); return; }
+    } catch { b.replaceChildren(el("p", "s", t.err), out("go", t.see, !gone && /^s[0-9a-f]{10}$/.test(id) ? APP + id : "https://skovra.app/")); return; }
     const nf = (x, m) => Number(x).toLocaleString(lang, { maximumFractionDigits: m }), m = el("div", "m"), hd = el("div"), dl = el("dl");
     m.append(mapSvg(d.line, t.map), profSvg(d.profile, t.prof));
     hd.append(el("h3", "", d.name), el("p", "s", d.status.text));
@@ -72,7 +73,7 @@ a{color:inherit}.go{display:flex;align-items:center;justify-content:center;min-h
     parts.push(out("go", t.see, APP + id), f);
     b.replaceChildren(...parts); c.prepend(m);
   }
-  const scan = () => document.querySelectorAll("[data-sente-route]").forEach(show);
+  const scan = () => document.querySelectorAll("[data-skovra-route],[data-sente-route]").forEach(show);
   window.SenteRoute = { scan };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
 })();

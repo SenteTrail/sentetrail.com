@@ -44,10 +44,18 @@ const nl = {
   },
   nums: off => ["trailroutes in de app", "gecheckt: echt gelopen", `Sente-suggesties, ${off}% onverhard`, "trailwedstrijden in de kalender"],
   naam: {
-    pos: "zelfstandig naamwoord · oud Frans en Waals, van het Latijnse <i>semita</i>",
-    mean: "Een smal voetpad, zo'n paadje door het bos.",
-    kick: "De naam", h2: "Van de gebaande weg af. Het smalle pad op.",
-    p: "In Wallonië kom je het woord nog tegen op straatnaambordjes van smalle paadjes. Precies die paden zoekt Sente op, in heel Europa.",
+    sente: {
+      pos: "zelfstandig naamwoord · oud Frans en Waals, van het Latijnse <i>semita</i>",
+      mean: "Een smal voetpad, zo'n paadje door het bos.",
+      kick: "De naam", h2: "Van de gebaande weg af. Het smalle pad op.",
+      p: "In Wallonië kom je het woord nog tegen op straatnaambordjes van smalle paadjes. Precies die paden zoekt Sente op, in heel Europa.",
+    },
+    skovra: {
+      pos: "bedacht woord · naar het Deense <i>skov</i>",
+      mean: "Skov betekent bos. Skovra is ernaartoe lopen, en er even niet uit willen.",
+      kick: "De naam", h2: "Van de gebaande weg af. Het bos in.",
+      p: "Je zegt SKOV-ra. In Denemarken is een skov een bos. Precies daar, over de smalle paden, zoekt Skovra je volgende run, in heel Europa.",
+    },
   },
   planner: {
     kick: "Planner", h2: "Kies een start en een afstand. Sente doet de rest.",
@@ -189,10 +197,18 @@ const fr = {
   },
   nums: off => ["parcours de trail dans l'app", "vérifiés : vraiment courus", `suggestions Sente, ${off} % non revêtues`, "courses de trail au calendrier"],
   naam: {
-    pos: "nom féminin · ancien français et wallon, du latin <i>semita</i>",
-    mean: "Un petit sentier, un chemin étroit à travers les bois.",
-    kick: "Le nom", h2: "Quittez les grands chemins. Prenez la sente.",
-    p: "En Wallonie, le mot figure encore sur les plaques de rue des petits sentiers. Ce sont précisément ces chemins-là que Sente va chercher, partout en Europe.",
+    sente: {
+      pos: "nom féminin · ancien français et wallon, du latin <i>semita</i>",
+      mean: "Un petit sentier, un chemin étroit à travers les bois.",
+      kick: "Le nom", h2: "Quittez les grands chemins. Prenez la sente.",
+      p: "En Wallonie, le mot figure encore sur les plaques de rue des petits sentiers. Ce sont précisément ces chemins-là que Sente va chercher, partout en Europe.",
+    },
+    skovra: {
+      pos: "mot inventé · d'après le danois <i>skov</i>",
+      mean: "Skov veut dire forêt. Skovra, c'est y courir, et ne pas avoir envie d'en sortir tout de suite.",
+      kick: "Le nom", h2: "Quitte les grands chemins. Entre dans la forêt.",
+      p: "On dit SKOV-ra. En danois, skov veut dire forêt. C'est là, sur les petits sentiers, que Skovra va chercher ta prochaine sortie, partout en Europe.",
+    },
   },
   planner: {
     kick: "Planificateur", h2: "Choisis un départ et une distance. Sente fait le reste.",
@@ -334,10 +350,18 @@ const en = {
   },
   nums: off => ["trail routes in the app", "checked: actually run", `Sente suggestions, ${off}% unpaved`, "trail races in the calendar"],
   naam: {
-    pos: "noun · Old French and Walloon, from the Latin <i>semita</i>",
-    mean: "A narrow footpath, a little trail through the woods.",
-    kick: "The name", h2: "Off the beaten track. Onto the narrow path.",
-    p: "In Wallonia you still see the word on street signs for narrow footpaths. Those are exactly the paths Sente looks for, all over Europe.",
+    sente: {
+      pos: "noun · Old French and Walloon, from the Latin <i>semita</i>",
+      mean: "A narrow footpath, a little trail through the woods.",
+      kick: "The name", h2: "Off the beaten track. Onto the narrow path.",
+      p: "In Wallonia you still see the word on street signs for narrow footpaths. Those are exactly the paths Sente looks for, all over Europe.",
+    },
+    skovra: {
+      pos: "made-up word · after the Danish <i>skov</i>",
+      mean: "Skov means forest. Skovra is running into it, and not wanting to come out just yet.",
+      kick: "The name", h2: "Off the beaten track. Into the forest.",
+      p: "Say SKOV-ra. In Danish, a skov is a forest. That is where Skovra looks for your next run, on narrow paths all over Europe.",
+    },
   },
   planner: {
     kick: "Planner", h2: "Pick a start and a distance. Sente does the rest.",
@@ -479,10 +503,18 @@ const de = {
   },
   nums: off => ["Trailrouten in der App", "geprüft: wirklich gelaufen", `Sente-Vorschläge, ${off} % unbefestigt`, "Trailrennen im Kalender"],
   naam: {
-    pos: "Substantiv · Altfranzösisch und Wallonisch, vom lateinischen <i>semita</i>",
-    mean: "Ein schmaler Fußweg, ein Pfad durch den Wald.",
-    kick: "Der Name", h2: "Weg von der Hauptstraße. Rauf auf den schmalen Pfad.",
-    p: "In der Wallonie steht das Wort noch heute auf Straßenschildern schmaler Pfade. Genau diese Wege sucht Sente, in ganz Europa.",
+    sente: {
+      pos: "Substantiv · Altfranzösisch und Wallonisch, vom lateinischen <i>semita</i>",
+      mean: "Ein schmaler Fußweg, ein Pfad durch den Wald.",
+      kick: "Der Name", h2: "Weg von der Hauptstraße. Rauf auf den schmalen Pfad.",
+      p: "In der Wallonie steht das Wort noch heute auf Straßenschildern schmaler Pfade. Genau diese Wege sucht Sente, in ganz Europa.",
+    },
+    skovra: {
+      pos: "erfundenes Wort · nach dem dänischen <i>skov</i>",
+      mean: "Skov heißt Wald. Skovra heißt hineinlaufen und noch nicht wieder herauswollen.",
+      kick: "Der Name", h2: "Weg von der Hauptstraße. Rein in den Wald.",
+      p: "Man sagt SKOV-ra. Auf Dänisch ist ein skov ein Wald. Genau dort, auf schmalen Pfaden, sucht Skovra deinen nächsten Lauf, in ganz Europa.",
+    },
   },
   planner: {
     kick: "Planer", h2: "Wähle Start und Distanz. Sente macht den Rest.",
