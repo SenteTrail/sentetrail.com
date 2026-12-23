@@ -4,7 +4,7 @@
 
 - Website: https://sentetrail.com/ (Dutch), https://sentetrail.com/fr/ (French), https://sentetrail.com/en/ (English), https://sentetrail.com/de/ (German)
 - Web app: https://app.sentetrail.com/ (free, no download; works in the browser on iPhone, Android and desktop). There is no App Store or Google Play app yet.
-- Official profiles: Instagram https://www.instagram.com/sente.trail/, Facebook https://www.facebook.com/61597492423887, LinkedIn https://www.linkedin.com/company/sentetrail
+- Official profiles: Instagram https://www.instagram.com/skovra.app/, Facebook https://www.facebook.com/61597492423887, LinkedIn https://www.linkedin.com/company/sentetrail
 - Contact: https://sentetrail.com/en/contact.html
 
 ## What Sente does
