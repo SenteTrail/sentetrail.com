@@ -76,6 +76,16 @@ const card = (r, root) => `<a class="rc" href="${root}routes/${r.slug}.html" dat
 const ph = (A, src, alt) => `<div class="ph"><img src="${A}img/app/${L}/${src}.jpg" alt="${esc(alt)}" width="600" height="1300" loading="lazy"></div>`;
 const ticks = a => `<ul class="ticks">${a.map(([b, s]) => `<li><b>${b}</b>${s}</li>`).join("")}</ul>`;
 
+// Sociale kanalen van Sente: in de voet van elke pagina, op de contactpagina en als sameAs in de JSON-LD.
+const SOCIAL = [
+  ["Instagram", "https://www.instagram.com/sente.trail/", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>'],
+  ["Facebook", "https://www.facebook.com/61597492423887", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>'],
+  ["LinkedIn", "https://www.linkedin.com/company/sentetrail", '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4z"/></svg>'],
+];
+const socialLinks = cls => `<div class="${cls}">${SOCIAL.map(([n, u, svg]) => `<a href="${u}" target="_blank" rel="noopener me" aria-label="${esc(t.social(n))}">${svg}<span>${n}</span></a>`).join("")}</div>`;
+const ORG = () => ({ "@context": "https://schema.org", "@type": "Organization", "@id": BASE + "#org", name: "Sente", alternateName: "Sente Trail", url: BASE, logo: BASE + "logo-512.png", description: t.fact(TOTAL, ROUTES.length), areaServed: "Europe", address: { "@type": "PostalAddress", addressCountry: "BE" }, sameAs: SOCIAL.map(s => s[1]) });
+const strip = h => h.replace(/<[^>]+>/g, "");
+
 // ---------- pagina ----------
 const privacyFor = l => l === "nl" ? "privacy.html" : `privacy-${l}.html`;
 // alt = { taal: pad vanaf de root van de site } voor de taalkeuze en hreflang
@@ -96,6 +106,7 @@ const NAV = (A, H, alt) => `<nav><div class="w">
 const FOOT = (A, H, alt) => `<footer><div class="w">
  <div><img src="${A}woordmerk.svg" alt="Sente" width="140" height="30"><p style="margin-top:14px">${t.foot.tag}</p></div>
  <div class="fl"><a href="${APP}">${t.foot.app}</a><a href="${APP}installeer/">${t.foot.install}</a><a href="${H}routes/">${t.nav.routes}</a><a href="${H}index.html#wedstrijden">${t.nav.races}</a><a href="${H}contact.html">${t.foot.contact}</a><a href="${A}${privacyFor(L)}">${t.foot.privacy}</a></div>
+ ${socialLinks("social")}
  <div class="fl langs" aria-label="${esc(t.langLabel)}">${LANGS.map(l => `<a href="${A}${alt[l]}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === L ? ' aria-current="true"' : ""}>${I18N[l].name}</a>`).join("")}</div>
  <p style="width:100%;margin:0;font-size:13px">${t.foot.copy}</p>
 </div></footer>`;
@@ -165,7 +176,10 @@ for (L of LANGS) {
   write(pre(L) + "index.html", page({
     key: "index.html", img: "og.png",
     title: t.home.title, desc: t.home.desc(nf(TOTAL, 0)),
-    jsonld: { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Sente", applicationCategory: "SportsApplication", operatingSystem: "Web, iOS, Android", url: APP, inLanguage: t.htmlLang, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+    jsonld: [ORG(),
+      { "@context": "https://schema.org", "@type": "WebSite", "@id": BASE + pre(L) + "#site", name: "Sente", url: BASE + pre(L), inLanguage: t.htmlLang, publisher: { "@id": BASE + "#org" } },
+      { "@context": "https://schema.org", "@type": "WebApplication", name: "Sente", url: APP, applicationCategory: "SportsApplication", operatingSystem: "Web browser", browserRequirements: "Requires a modern web browser (iPhone, Android or desktop)", isAccessibleForFree: true, inLanguage: ["nl", "fr", "en", "de"], description: t.fact(TOTAL, ROUTES.length), publisher: { "@id": BASE + "#org" }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
+      { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: t.htmlLang, mainEntity: [[t.factQ, t.fact(TOTAL, ROUTES.length)], ...t.faq.q(privacyFor(L))].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) }],
     body: (A, H) => `<main>
 <header class="hero">
  <picture><source media="(max-width:860px)" srcset="${A}img/hero-1200.jpg"><img src="${A}img/hero.jpg" alt="${esc(t.home.heroAlt(nf(hero.d)))}" fetchpriority="high"></picture>
@@ -326,9 +340,9 @@ for (L of LANGS) {
  </form>
 </div></section>
 
-<section class="faq"><div class="w" style="max-width:860px">
+<section class="faq" id="vragen"><div class="w" style="max-width:860px">
  <h2>${t.faq.h2}</h2>
- ${t.faq.q(A + privacyFor(L)).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n ")}
+ ${[[t.factQ, t.fact(nf(TOTAL, 0), ROUTES.length)], ...t.faq.q(A + privacyFor(L))].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n ")}
 </div></section>
 </main>`
   }));
@@ -391,11 +405,13 @@ for (L of LANGS) {
   // ---------- contact ----------
   write(pre(L) + "contact.html", page({
     key: "contact.html", title: t.contact.title, desc: t.contact.desc,
-    body: () => `<main><section><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px">
+    body: () => `<main><section><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:50px">
   <div>
    <h1 style="font-size:clamp(34px,5vw,60px)">${t.contact.h1}</h1>
    <p>${t.contact.p1}</p>
    <p>${t.contact.p2}</p>
+   <h2 style="font-size:clamp(22px,2.6vw,28px);margin-top:34px">${t.contact.follow}</h2>
+   ${socialLinks("social big")}
   </div>
   <div class="chat" id="supChat">
    <h2>${t.contact.chatH}</h2>
@@ -441,7 +457,33 @@ const un = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g
 const keys = ["index.html", "routes/index.html", ...ROUTES.map(r => `routes/${r.slug}.html`), "contact.html"];
 const loc = f => BASE + f.replace(/index\.html$/, "");
 const urls = [];
-for (const k of keys) for (const l of LANGS) urls.push(`  <url><loc>${loc(pre(l) + k)}</loc>${LANGS.map(m => `<xhtml:link rel="alternate" hreflang="${m}" href="${loc(pre(m) + k)}"/>`).join("")}</url>`);
+for (const k of keys) for (const l of LANGS) urls.push(`  <url><loc>${loc(pre(l) + k)}</loc><lastmod>${TODAY}</lastmod>${LANGS.map(m => `<xhtml:link rel="alternate" hreflang="${m}" href="${loc(pre(m) + k)}"/>`).join("")}</url>`);
 for (const f of Object.values(PRIV)) urls.push(`  <url><loc>${BASE}${f}</loc></url>`);
 fs.writeFileSync(path.join(SITE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
+// ---------- robots.txt en llms.txt ----------
+fs.writeFileSync(path.join(SITE, "robots.txt"), `# Sente: alles mag gelezen worden, ook door AI-assistenten en hun zoekers.\nUser-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+t = I18N.en; L = "en";
+fs.writeFileSync(path.join(SITE, "llms.txt"), `# Sente
+
+> ${t.fact(TOTAL, ROUTES.length)}
+
+- Website: ${BASE} (Dutch), ${BASE}fr/ (French), ${BASE}en/ (English), ${BASE}de/ (German)
+- Web app: ${APP} (free, no download; works in the browser on iPhone, Android and desktop). There is no App Store or Google Play app yet.
+- Official profiles: ${SOCIAL.map(([n, u]) => `${n} ${u}`).join(", ")}
+- Contact: ${BASE}en/contact.html
+
+## What Sente does
+- Trail running only (no road running), all over Europe: ${TOTAL} routes, of which ${ROUTES.length} were actually run and checked ("Checked by Sente") and ${SUG.length} are calculated off-road loops ("Sente suggestions", ${sugOff}% unpaved on average).
+- Route planner: pick a start and a distance (1 to 250 km) and get loops over paths that are new to you, with the percentage unpaved.
+- Route pages: elevation profile, every climb, surface per type, weather at the start, run time at your own pace, mountain trail grade (T1 to T6) and warnings.
+- Navigation with climb alerts, offline maps per route or area, export to Garmin (FIT), Coros and Suunto (GPX), upload to Strava.
+- Safety: tracking link for emergency contacts, mountain weather, avalanche danger, the local emergency number, hunting closures.
+- Trail races across Europe on the map.
+- Languages: Dutch, French, English and German.
+
+## Pages
+- Routes: ${BASE}en/routes/
+- FAQ: ${BASE}en/#vragen
+- Privacy: ${BASE}privacy-en.html
+`);
 console.log("Gebouwd:", written.size, "pagina's in", LANGS.length, "talen,", ROUTES.length, "routes,", upcoming.length, "komende wedstrijden");

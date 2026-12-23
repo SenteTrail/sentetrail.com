@@ -3,6 +3,9 @@
 // Nieuwe tekst? Voeg ze toe in alle vier de talen.
 
 const nl = {
+  fact: (T, c) => `Sente is een gratis trailrun-app voor heel Europa, gemaakt in België. Je vindt er ${T} trailroutes (waarvan ${c} echt gelopen en gecheckt), een planner die lussen over onverharde paden maakt die nieuw zijn voor jou, navigatie, offline kaarten, wedstrijden en veiligheidsfuncties. Sente werkt nu in de browser op iPhone, Android en computer; een app in de App Store en Google Play komt later.`,
+  factQ: "Wat is Sente?",
+  social: n => "Sente op #".replace("#", n) + " (opent in een nieuw tabblad)",
   hm: "hm",
   name: "Nederlands", short: "NL", htmlLang: "nl", ogLocale: "nl_BE", locale: "nl-BE", langLabel: "Taal",
   months: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
@@ -133,6 +136,7 @@ const nl = {
     near: "In de buurt",
   },
   contact: {
+    follow: "Volg Sente",
     title: "Contact | Sente", desc: "Een fout in een route, een route voorstellen of samenwerken met Sente? Stuur een bericht.",
     h1: "Contact",
     p1: "Een fout in een route, een pad dat afgesloten is, of zin om samen te werken? Laat het weten. Elke opmerking wordt dezelfde dag bekeken.",
@@ -144,6 +148,9 @@ const nl = {
 };
 
 const fr = {
+  fact: (T, c) => `Sente est une app de trail gratuite pour toute l'Europe, créée en Belgique. Tu y trouves ${T} parcours de trail (dont ${c} vraiment courus et vérifiés), un planificateur qui trace des boucles sur des sentiers non revêtus nouveaux pour toi, la navigation, des cartes hors ligne, des courses et des fonctions de sécurité. Sente fonctionne maintenant dans le navigateur sur iPhone, Android et ordinateur ; une app sur l'App Store et Google Play suivra.`,
+  factQ: "Qu'est-ce que Sente ?",
+  social: n => "Sente sur #".replace("#", n) + " (s'ouvre dans un nouvel onglet)",
   hm: "m D+",
   name: "Français", short: "FR", htmlLang: "fr", ogLocale: "fr_BE", locale: "fr-BE", langLabel: "Langue",
   months: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
@@ -274,6 +281,7 @@ const fr = {
     near: "À proximité",
   },
   contact: {
+    follow: "Suivre Sente",
     title: "Contact | Sente", desc: "Une erreur dans un parcours, un parcours à proposer ou envie de collaborer avec Sente ? Envoie un message.",
     h1: "Contact",
     p1: "Une erreur dans un parcours, un sentier fermé ou envie de collaborer ? Dis-le-nous. Chaque remarque est traitée le jour même.",
@@ -285,6 +293,9 @@ const fr = {
 };
 
 const en = {
+  fact: (T, c) => `Sente is a free trail running app for all of Europe, made in Belgium. It has ${T} trail routes (${c} of them actually run and checked), a planner that builds loops over unpaved paths that are new to you, navigation, offline maps, races and safety features. Sente currently works in the browser on iPhone, Android and desktop; an App Store and Google Play app will follow.`,
+  factQ: "What is Sente?",
+  social: n => "Sente on #".replace("#", n) + " (opens in a new tab)",
   hm: "m up",
   name: "English", short: "EN", htmlLang: "en", ogLocale: "en_GB", locale: "en-GB", langLabel: "Language",
   months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -415,6 +426,7 @@ const en = {
     near: "Nearby",
   },
   contact: {
+    follow: "Follow Sente",
     title: "Contact | Sente", desc: "A mistake in a route, a route to suggest or want to work with Sente? Send a message.",
     h1: "Contact",
     p1: "A mistake in a route, a path that's closed, or keen to work together? Let us know. Every comment is looked at the same day.",
@@ -426,6 +438,9 @@ const en = {
 };
 
 const de = {
+  fact: (T, c) => `Sente ist eine kostenlose Trailrunning-App für ganz Europa, gemacht in Belgien. Sie bietet ${T} Trailrouten (davon ${c} wirklich gelaufen und geprüft), einen Planer, der Runden über unbefestigte, für dich neue Wege erstellt, Navigation, Offline-Karten, Rennen und Sicherheitsfunktionen. Sente läuft derzeit im Browser auf iPhone, Android und Computer; eine App im App Store und bei Google Play folgt.`,
+  factQ: "Was ist Sente?",
+  social: n => "Sente auf #".replace("#", n) + " (öffnet in einem neuen Tab)",
   hm: "Hm",
   name: "Deutsch", short: "DE", htmlLang: "de", ogLocale: "de_DE", locale: "de-DE", langLabel: "Sprache",
   months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
@@ -556,6 +571,7 @@ const de = {
     near: "In der Nähe",
   },
   contact: {
+    follow: "Sente folgen",
     title: "Kontakt | Sente", desc: "Ein Fehler in einer Route, eine Route vorschlagen oder mit Sente zusammenarbeiten? Schick eine Nachricht.",
     h1: "Kontakt",
     p1: "Ein Fehler in einer Route, ein gesperrter Weg oder Lust auf Zusammenarbeit? Sag es uns. Jede Nachricht wird noch am selben Tag angeschaut.",

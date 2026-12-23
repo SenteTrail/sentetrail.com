@@ -252,3 +252,11 @@ nav .links .lang a[aria-current]{color:var(--acc)}
 footer .langs a[aria-current]{color:var(--ink)}
 @media(max-width:860px){nav .links{gap:12px}}
 @media(max-width:430px){nav .logo .wm{display:none}.lang summary{padding:0 10px}}
+/* sociale kanalen */
+.social{display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:#d6d1c4;text-decoration:none;font-size:15px}
+.social a:hover{border-color:var(--acc);color:var(--ink)}
+.social svg{width:18px;height:18px;flex:none}
+.social.big a{background:var(--card);font-weight:600}
+footer .social{width:100%}
+@media(max-width:360px){nav .links>a:first-child{display:none}nav .links{gap:8px}.lang summary{padding:0 9px}nav .links a.btn{padding:0 12px}}

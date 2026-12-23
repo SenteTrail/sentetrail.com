@@ -1,0 +1,5 @@
+# Sente: alles mag gelezen worden, ook door AI-assistenten en hun zoekers.
+User-agent: *
+Allow: /
+
+Sitemap: https://sentetrail.com/sitemap.xml
